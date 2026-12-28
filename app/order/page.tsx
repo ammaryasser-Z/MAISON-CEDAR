@@ -1,0 +1,19 @@
+"use client";
+
+import Link from "next/link";
+import { ArrowLeft, ArrowRight, Minus, Plus, ShoppingBag, Trash2 } from "lucide-react";
+import { useState } from "react";
+import { useSite } from "@/components/site-provider";
+
+export default function OrderPage() {
+  const { locale, cart, changeQuantity, clearCart } = useSite();
+  const [placed, setPlaced] = useState(false);
+  const subtotal = cart.reduce((total, line) => total + line.item.price * line.quantity, 0);
+  const tax = subtotal * 0.11;
+
+  if (placed) return <section className="empty-cart order-success"><span className="success-mark">✓</span><span className="eyebrow"><i /> {locale === "en" ? "DEMO ORDER" : "طلب تجريبي"}</span><h1>{locale === "en" ? <>That sounds<br /><em>delicious.</em></> : <>يبدو<br /><em>شهياً.</em></>}</h1><p>{locale === "en" ? "Your demo order is ready. This website does not send orders to a real kitchen." : "طلبكم التجريبي جاهز. هذا الموقع لا يرسل الطلبات إلى مطبخ حقيقي."}</p><Link className="button button-dark" href="/menu">{locale === "en" ? "Back to the menu" : "العودة إلى القائمة"} <ArrowRight size={16} /></Link></section>;
+
+  return <section className="order-page"><div className="order-heading"><span className="eyebrow"><i /> {locale === "en" ? "TAKE A LITTLE MAISON HOME" : "خذوا معكم شيئاً من ميزون"}</span><h1>{locale === "en" ? <>Your <em>order.</em></> : <>طلبكم <em>جاهز.</em></>}</h1><Link className="text-link" href="/menu"><ArrowLeft size={14} /> {locale === "en" ? "Keep browsing" : "تابعوا التصفح"}</Link></div>
+    {cart.length === 0 ? <div className="empty-cart"><ShoppingBag size={30} strokeWidth={1.2} /><h2>{locale === "en" ? "Your bag is taking a breather." : "سلتكم تنتظر شيئاً لذيذاً."}</h2><p>{locale === "en" ? "Add a coffee, a plate, or something sweet to get started." : "أضيفوا قهوة أو طبقاً أو شيئاً حلواً للبدء."}</p><Link className="button button-dark" href="/menu">{locale === "en" ? "Explore the menu" : "اكتشفوا القائمة"} <ArrowRight size={16} /></Link></div> : <div className="order-layout"><div className="order-lines">{cart.map(({ item, quantity }) => <article className="order-line" key={item.id}><div className="order-line-photo" style={{ backgroundImage: `url(https://images.unsplash.com/${item.image}?auto=format&fit=crop&w=280&q=80)` }} /><div className="order-line-detail"><span>{locale === "en" ? item.category : item.section === "cafe" ? "المقهى" : "المطعم"}</span><h2>{locale === "en" ? item.name : item.arabicName}</h2><strong>${(item.price * quantity).toFixed(2)}</strong></div><div className="quantity-control"><button onClick={() => changeQuantity(item.id, -1)} aria-label={locale === "en" ? "Decrease quantity" : "تقليل الكمية"}><Minus size={13} /></button><span>{quantity}</span><button onClick={() => changeQuantity(item.id, 1)} aria-label={locale === "en" ? "Increase quantity" : "زيادة الكمية"}><Plus size={13} /></button></div></article>)}<button className="clear-cart" onClick={clearCart}><Trash2 size={14} /> {locale === "en" ? "Clear order" : "إفراغ الطلب"}</button></div><aside className="order-summary"><h2>{locale === "en" ? "The little details" : "تفاصيل الطلب"}</h2><div><span>{locale === "en" ? "Subtotal" : "المجموع"}</span><span>${subtotal.toFixed(2)}</span></div><div><span>{locale === "en" ? "VAT (11%)" : "ضريبة القيمة المضافة (١١٪)"}</span><span>${tax.toFixed(2)}</span></div><div className="summary-total"><strong>{locale === "en" ? "Total" : "الإجمالي"}</strong><strong>${(subtotal + tax).toFixed(2)}</strong></div><p>{locale === "en" ? "Demo only. No payment or kitchen order will be made." : "للتجربة فقط. لن يتم الدفع أو إرسال طلب إلى المطبخ."}</p><button className="button button-dark full-button" onClick={() => setPlaced(true)}>{locale === "en" ? "Place demo order" : "تأكيد الطلب التجريبي"} <ArrowRight size={16} /></button></aside></div>}
+  </section>;
+}

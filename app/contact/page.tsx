@@ -1,0 +1,10 @@
+"use client";
+
+import Link from "next/link";
+import { ArrowUpRight, Clock3, MapPin, Phone } from "lucide-react";
+import { useSite } from "@/components/site-provider";
+
+export default function ContactPage() {
+  const { locale } = useSite();
+  return <section className="contact-page"><div className="contact-heading"><span className="eyebrow"><i /> {locale === "en" ? "COME FIND YOUR CORNER" : "زورونا واختاروا زاويتكم"}</span><h1>{locale === "en" ? <>We’d love<br /><em>to see you.</em></> : <>يسعدنا<br /><em>لقاؤكم.</em></>}</h1><p>{locale === "en" ? "Drop by for a coffee, stay for a meal, or just say hello." : "مروا لقهوة، ابقوا لوجبة، أو قولوا مرحباً."}</p><div className="contact-details"><div><MapPin size={18} /><p><strong>{locale === "en" ? "Find us" : "العنوان"}</strong><span>18 Garden Street<br />Mar Mikhael, Beirut, Lebanon</span></p></div><div><Clock3 size={18} /><p><strong>{locale === "en" ? "Opening hours" : "ساعات العمل"}</strong><span>{locale === "en" ? "Daily · 8:00 am – 11:00 pm" : "يومياً · ٨:٠٠ صباحاً – ١١:٠٠ مساءً"}</span></p></div><div><Phone size={18} /><p><strong>{locale === "en" ? "Give us a ring" : "اتصلوا بنا"}</strong><a href="tel:+96115550184">+961 1 555 0184</a></p></div></div><Link className="text-link" href="/booking">{locale === "en" ? "Reserve a table" : "احجزوا طاولة"} <ArrowUpRight size={15} /></Link></div><div className="contact-map"><iframe title={locale === "en" ? "Map showing Mar Mikhael in Beirut" : "خريطة منطقة مار مخايل في بيروت"} src="https://maps.google.com/maps?q=Mar%20Mikhael%2C%20Beirut%2C%20Lebanon&t=&z=14&ie=UTF8&iwloc=&output=embed" loading="lazy" referrerPolicy="no-referrer-when-downgrade" /><a className="map-label" href="https://maps.google.com/?q=Mar+Mikhael+Beirut" target="_blank" rel="noreferrer"><MapPin size={17} /> {locale === "en" ? "18 Garden Street" : "شارع الحديقة ١٨"} <ArrowUpRight size={14} /></a></div></section>;
+}
